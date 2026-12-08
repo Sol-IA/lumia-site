@@ -386,6 +386,42 @@ ARTICLES = [
    ("Quel soin offrir à quelqu'un dont je connais mal les goûts ?","Une carte d'un montant libre laisse la personne choisir sa prestation. Si elle hésite ensuite, le diagnostic visage de 30 minutes, à 20 €, permet de choisir le soin adapté à sa peau."),
   ],
 },
+{
+  "illu_alt":"Illustration : trois coffrets de Noël de tailles croissantes, aux rubans et aux nœuds différents, avec un brin de sapin, une branche de houx et des flocons",
+  "slug":"box-de-noel-lumia-2026.html","tag":"Soins du visage","date":"Décembre 2026","iso":"2026-12-08","read":"4 min",
+  "img":"box-noel-2026.webp","img_class":"landscape",
+  "img_alt":"Affiche des box de Noël LUMIA : L'Essentielle à 75 €, L'Iconique à 110 € et La Prestige à 143 €, avec le contenu de chaque box",
+  "title":"Les box de Noël LUMIA : trois coffrets de soins à offrir",
+  "seo_title":"Box de Noël soins du visage à Manosque | LUMIA",
+  "cta_label":"Commander au 04 92 87 63 72","cta_href":"tel:+33492876372",
+  "cta_txt":"Les box de Noël se commandent par téléphone au 04 92 87 63 72 ou directement à l'institut, jusqu'au 24 décembre.",
+  "lien_sec":4,
+  "lien":"Pour d'autres idées, notre article sur les <a href=\"coffrets-cartes-cadeaux-quel-soin-offrir.html\">coffrets et cartes cadeaux</a> présente les soins à offrir toute l'année, et le détail des soins est sur la page <a href=\"../soins-visage-manosque.html\">soins du visage à Manosque</a>.",
+  "desc":"Box de Noël LUMIA à Manosque : trois coffrets soin du visage, LED et cosmétique, de 75 à 143 €, à commander par téléphone ou à l'institut jusqu'au 24 décembre.",
+  "lead":"Pour Noël, l'institut propose trois box de soins du visage, à offrir ou à s'offrir. Chacune associe un soin, une séance de LED et un cosmétique ou un accessoire. Elles se commandent jusqu'au 24 décembre, par téléphone ou à l'institut.",
+  "sections":[
+   ("Trois box, trois façons d'offrir un soin",[
+    "L'Essentielle à 75 €, L'Iconique à 110 € et La Prestige à 143 € : les trois box suivent la même logique, un soin du visage, une séance de LED et une attention à emporter, avec un soin de plus en plus complet d'une box à l'autre.",
+    "Chaque box est valable 6 mois à partir de l'achat. La personne qui la reçoit a donc tout le temps de planifier ses soins, bien après les fêtes."]),
+   ("L'Essentielle · 75 €",[
+    "Un soin du visage express de 30 minutes, une séance de LED et une brume tonifiante pour le visage de la marque Mesoestetic.",
+    "La valeur des soins et du cosmétique réunis est de 110 €. C'est la box pour découvrir l'institut en douceur."]),
+   ("L'Iconique · 110 €",[
+    "Un soin du visage LUMINEA de 1h15, une séance de LED, et un cosmétique ou un accessoire « self care ».",
+    "L'accessoire « self care » change selon les disponibilités : du maquillage, un kit bandeau, un set de pinceaux… La valeur de l'ensemble est de 145 €."]),
+   ("La Prestige · 143 €",[
+    "Un soin du visage LUMINEA de 1h30, une séance de LED, une crème régénérante pour les mains de la marque LPG et un accessoire « self care ».",
+    "C'est la box la plus complète, pour un vrai moment hors du temps. La valeur de l'ensemble est de 178 €."]),
+   ("Comment commander une box",[
+    "Les box se commandent uniquement par téléphone, au 04 92 87 63 72, ou directement à l'institut, au 10 Bis avenue Jean Giono à Manosque, à côté de l'opticien ATOL, du lundi au vendredi de 10h à 19h.",
+    "Elles sont proposées jusqu'au 24 décembre 2026. Elles ne se commandent pas en ligne. La personne qui reçoit la box prend ensuite rendez-vous avec l'institut pour ses soins."]),
+  ],
+  "faq":[
+   ("Jusqu'à quand peut-on commander une box de Noël ?","Jusqu'au 24 décembre 2026, par téléphone au 04 92 87 63 72 ou directement à l'institut, du lundi au vendredi de 10h à 19h."),
+   ("Combien de temps la box est-elle valable ?","Chaque box est valable 6 mois à partir de l'achat, pour planifier les soins sans se presser."),
+   ("Peut-on commander une box de Noël en ligne ?","Non. Les box se commandent uniquement par téléphone ou à l'institut. La personne qui la reçoit prend ensuite rendez-vous pour ses soins."),
+  ],
+ },
 ]
 
 # ---------------------------------------------------------------------------
@@ -477,10 +513,12 @@ for i, a in enumerate(ARTICLES):
             secs += "<p>%s</p>\n" % a["lien"]
         if j == 0:  # image + CTA après la première section
             iw, ih = img_size(a["img"])
-            icls = "landscape" if iw >= ih else "portrait"
+            icls = a.get("img_class") or ("landscape" if iw >= ih else "portrait")
+            lien_cta = a.get("cta_href", PLANITY)  # « tel:… » pour une offre qui ne se réserve pas en ligne (08/12/2026)
+            cible = ' target="_blank" rel="noopener"' if lien_cta.startswith("http") else ""
             secs += ('<img src="../assets/%s" class="%s" alt="%s" width="%d" height="%d" loading="lazy">\n'
-                     '<p class="text-center mt-2"><a href="%s" target="_blank" rel="noopener" class="btn btn-primary">%s</a></p>\n'
-                     % (a["img"], icls, a["title"], iw, ih, PLANITY, a.get("cta_label", "Réserver mon bilan laser")))
+                     '<p class="text-center mt-2"><a href="%s"%s class="btn btn-primary">%s</a></p>\n'
+                     % (a["img"], icls, a.get("img_alt", a["title"]), iw, ih, lien_cta, cible, a.get("cta_label", "Réserver mon bilan laser")))
     # « À lire aussi » : 3 articles calculés (voir CONNEXES)
     sib = [BYSLUG[x] for x in CONNEXES[a["slug"]]]
     related = "".join(article_card(s, "../assets/", "") for s in sib)
